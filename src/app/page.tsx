@@ -9,22 +9,24 @@ export default function Page() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="relative w-full h-full">
-      {/* Floating Button */}
+    <div className="relative min-h-screen bg-gray-50">
+      {/* Floating Chat Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="absolute bottom-4 right-4 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md hover:bg-blue-700"
+          className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg hover:bg-blue-700 transition"
         >
-          <MessageCircle className="w-5 h-5" />
+          <MessageCircle className="w-6 h-6" />
         </button>
       )}
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-full h-full rounded-xl bg-white shadow-lg flex flex-col">
+        <div className="fixed bottom-20 right-6 w-[350px] h-[500px] rounded-xl shadow-xl bg-white flex flex-col">
           <Section page={page} />
           <Navbar active={page} onChange={setPage} />
+
+          {/* Close Button */}
           <button
             onClick={() => setIsOpen(false)}
             className="absolute top-2 right-2 text-gray-500 hover:text-black"

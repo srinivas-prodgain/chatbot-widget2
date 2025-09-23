@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Chatbot Widget",
-  description: "Embeddable Chatbot Widget",
+  description: "Embeddable Chatbot Widget using Next.js + Tailwind",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="w-[350px] h-[500px] overflow-hidden bg-white">
+      <body className="flex items-center justify-center min-h-screen bg-gray-50">
         {children}
       </body>
     </html>
