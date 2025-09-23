@@ -1,0 +1,73 @@
+<svg width="400" height="240" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountain1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F8F8FF;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#E6E6FA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#696969;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountain2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#DCDCDC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#808080;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="lake" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4682B4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#191970;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky -->
+  <rect width="400" height="240" fill="url(#sky)"/>
+  
+  <!-- Clouds -->
+  <g opacity="0.8" fill="white">
+    <ellipse cx="80" cy="40" rx="25" ry="15"/>
+    <ellipse cx="100" cy="35" rx="30" ry="18"/>
+    <ellipse cx="120" cy="40" rx="20" ry="12"/>
+    
+    <ellipse cx="280" cy="60" rx="20" ry="12"/>
+    <ellipse cx="295" cy="55" rx="25" ry="15"/>
+    <ellipse cx="315" cy="60" rx="18" ry="10"/>
+  </g>
+  
+  <!-- Background mountains -->
+  <polygon points="0,120 100,60 200,80 300,50 400,70 400,240 0,240" fill="url(#mountain2)" opacity="0.7"/>
+  
+  <!-- Main mountain peaks -->
+  <polygon points="0,140 80,80 160,100 240,70 320,90 400,85 400,240 0,240" fill="url(#mountain1)"/>
+  
+  <!-- Snow caps -->
+  <g fill="white" opacity="0.9">
+    <polygon points="70,80 90,80 80,70"/>
+    <polygon points="230,70 250,70 240,60"/>
+    <polygon points="150,100 170,100 160,90"/>
+  </g>
+  
+  <!-- Lake -->
+  <ellipse cx="200" cy="180" rx="120" ry="30" fill="url(#lake)"/>
+  
+  <!-- Lake reflection -->
+  <g opacity="0.3">
+    <polygon points="80,180 100,190 120,185 140,195 160,190 180,200 200,195 220,200 240,195 260,200 280,195 300,200 320,195 200,210 80,210" fill="url(#mountain1)"/>
+  </g>
+  
+  <!-- Trees -->
+  <g fill="#228B22">
+    <polygon points="50,160 55,140 60,160" opacity="0.8"/>
+    <polygon points="48,160 52,145 56,160" opacity="0.8"/>
+    <polygon points="54,160 58,145 62,160" opacity="0.8"/>
+    
+    <polygon points="340,170 345,150 350,170" opacity="0.8"/>
+    <polygon points="338,170 342,155 346,170" opacity="0.8"/>
+    <polygon points="344,170 348,155 352,170" opacity="0.8"/>
+  </g>
+  
+  <!-- Tree trunks -->
+  <g fill="#8B4513">
+    <rect x="52" y="160" width="6" height="15"/>
+    <rect x="342" y="170" width="6" height="15"/>
+  </g>
+</svg>

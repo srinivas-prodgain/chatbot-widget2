@@ -13,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="w-[350px] h-[500px] overflow-hidden bg-white">
+      <body className="m-0 p-0 overflow-hidden bg-white">
         {children}
       </body>
     </html>
