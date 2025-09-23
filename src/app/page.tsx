@@ -22,7 +22,7 @@ export default function Page() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-full h-full rounded-xl bg-white shadow-lg flex flex-col">
+        <div className="w-full h-full rounded-xl bg-slate-50 shadow-lg flex flex-col">
           <Section page={page} />
           <Navbar active={page} onChange={setPage} />
           <button
