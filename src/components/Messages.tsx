@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { Send, MoreHorizontal, ArrowLeft } from "lucide-react";
 
 type Message = {
@@ -94,16 +95,18 @@ const Messages: React.FC = () => {
                         >
                             <ArrowLeft className="w-5 h-5 text-gray-400" />
                         </button>
-                        <div className="flex items-center space-x-2">
-                            <div className="w-8 h-8 rounded-full overflow-hidden">
-                                <img
-                                    src="/fin-logo.svg"
-                                    alt="Fin AI"
-                                    className="w-full h-full"
-                                />
-                            </div>
-                            <span className="text-white font-medium">Fin</span>
-                        </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 rounded-full overflow-hidden">
+                <Image 
+                  src="/fin-logo.svg" 
+                  alt="Fin AI" 
+                  width={32}
+                  height={32}
+                  className="w-full h-full"
+                />
+              </div>
+              <span className="text-white font-medium">Fin</span>
+            </div>
                     </div>
                     <button className="p-1 hover:bg-gray-700/50 rounded-lg transition-colors">
                         <MoreHorizontal className="w-5 h-5 text-gray-400" />
@@ -118,16 +121,18 @@ const Messages: React.FC = () => {
                             className={`flex ${message.isBot ? "justify-start" : "justify-end"} animate-fadeIn`}
                         >
                             <div className={`flex items-start space-x-2 max-w-[85%] ${message.isBot ? "" : "flex-row-reverse space-x-reverse"}`}>
-                                {/* Avatar */}
-                                {message.isBot && (
-                                    <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
-                                        <img
-                                            src="/fin-logo.svg"
-                                            alt="Fin AI"
-                                            className="w-full h-full"
-                                        />
-                                    </div>
-                                )}
+                {/* Avatar */}
+                {message.isBot && (
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
+                    <Image 
+                      src="/fin-logo.svg" 
+                      alt="Fin AI" 
+                      width={32}
+                      height={32}
+                      className="w-full h-full"
+                    />
+                  </div>
+                )}
 
                                 {/* Message Bubble */}
                                 <div className="flex flex-col space-y-1">
@@ -152,13 +157,15 @@ const Messages: React.FC = () => {
                     {isTyping && (
                         <div className="flex justify-start animate-fadeIn">
                             <div className="flex items-start space-x-2 max-w-[85%]">
-                                <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
-                                    <img
-                                        src="/fin-logo.svg"
-                                        alt="Fin AI"
-                                        className="w-full h-full"
-                                    />
-                                </div>
+                <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
+                  <Image 
+                    src="/fin-logo.svg" 
+                    alt="Fin AI" 
+                    width={32}
+                    height={32}
+                    className="w-full h-full"
+                  />
+                </div>
                                 <div className="bg-gray-800 border border-gray-700/50 rounded-2xl rounded-bl-sm px-4 py-3">
                                     <div className="flex space-x-1">
                                         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></div>
@@ -225,19 +232,21 @@ const Messages: React.FC = () => {
                         className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-all duration-200 text-left"
                     >
                         <div className="flex items-start space-x-3">
-                            <div className="flex-shrink-0">
-                                <div className="w-10 h-10 rounded-full overflow-hidden">
-                                    <img
-                                        src="/fin-logo.svg"
-                                        alt="Fin AI"
-                                        className="w-full h-full"
-                                    />
-                                </div>
-                            </div>
+              <div className="flex-shrink-0">
+                <div className="w-10 h-10 rounded-full overflow-hidden">
+                  <Image 
+                    src="/fin-logo.svg" 
+                    alt="Fin AI" 
+                    width={40}
+                    height={40}
+                    className="w-full h-full"
+                  />
+                </div>
+              </div>
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center justify-between">
                                     <p className="text-sm font-medium text-white truncate">
-                                        Hi 👋 I'm Fin, here to help if you need any...
+                                        Hi 👋 I&apos;m Fin, here to help if you need any...
                                     </p>
                                     <div className="flex items-center space-x-2">
                                         <div className="w-2 h-2 bg-red-500 rounded-full"></div>

@@ -176,7 +176,7 @@ const Help: React.FC = () => {
 
                 {filteredCollections.length === 0 && searchQuery && (
                     <div className="text-center py-8">
-                        <p className="text-gray-400">No collections found matching "{searchQuery}"</p>
+                        <p className="text-gray-400">No collections found matching &ldquo;{searchQuery}&rdquo;</p>
                     </div>
                 )}
             </div>

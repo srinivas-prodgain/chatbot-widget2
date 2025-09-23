@@ -1,5 +1,6 @@
 import React from "react";
-import { ExternalLink, Users, Calendar } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, Users } from "lucide-react";
 
 type NewsItem = {
     id: string;
@@ -15,7 +16,7 @@ const News: React.FC = () => {
     const newsItems: NewsItem[] = [
         {
             id: "fin-insights",
-            title: "Expand Fin's knowledge with internal articles",
+            title: "Expand Fin&apos;s knowledge with internal articles",
             description: "You can now enable internal articles as a knowledge source for Fin.",
             category: "Fin AI Agent",
             date: "2w ago",
@@ -89,20 +90,22 @@ const News: React.FC = () => {
 
                     {/* Content */}
                     <div className="relative z-10">
-                        {/* Alps landscape image */}
-                        <div className="bg-white/10 rounded-xl p-4 mb-4 backdrop-blur-sm">
-                            <div className="h-32 bg-white/10 rounded-lg overflow-hidden relative">
-                                <img
-                                    src="/alps-landscape.svg"
-                                    alt="Photography in the Alps"
-                                    className="w-full h-full object-cover"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-                                <div className="absolute bottom-2 left-2 text-white">
-                                    <p className="text-white text-sm font-medium">Photography in the Alps</p>
-                                </div>
-                            </div>
-                        </div>
+            {/* Alps landscape image */}
+            <div className="bg-white/10 rounded-xl p-4 mb-4 backdrop-blur-sm">
+              <div className="h-32 bg-white/10 rounded-lg overflow-hidden relative">
+                <Image 
+                  src="/alps-landscape.svg" 
+                  alt="Photography in the Alps" 
+                  width={400}
+                  height={240}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                <div className="absolute bottom-2 left-2 text-white">
+                  <p className="text-white text-sm font-medium">Photography in the Alps</p>
+                </div>
+              </div>
+            </div>
 
                         <div className="flex items-center space-x-2 mb-2">
                             <span className="bg-white/20 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">Fin</span>
@@ -110,7 +113,7 @@ const News: React.FC = () => {
                         </div>
 
                         <h3 className="text-xl font-bold text-white mb-3">
-                            Expand Fin's knowledge with internal articles
+                            Expand Fin&apos;s knowledge with internal articles
                         </h3>
                         <p className="text-white/90 text-sm leading-relaxed">
                             You can now enable internal articles as a knowledge source for Fin.
