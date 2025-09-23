@@ -20,7 +20,6 @@ export default function Page() {
 
     if (embedded) {
       // EMBEDDED MODE - Running inside iframe
-
       // Parse URL parameters for configuration
       const urlParams = new URLSearchParams(window.location.search);
       const newConfig = {
@@ -29,20 +28,13 @@ export default function Page() {
       };
       setConfig(newConfig);
 
-      // Auto-open in embedded mode (always show chat interface)
-      setIsOpen(true);
+      // Initialize the parent window's chat_bot element styling
+      updateParentChatBotStyling(false);
 
-      // Send ready message to parent window
-      window.parent.postMessage({ type: 'WIDGET_READY' }, '*');
-
-      // Listen for messages from parent window
+      // Listen for messages from parent window (if any)
       const handleMessage = (event: MessageEvent) => {
         const { type, data } = event.data || {};
-
         switch (type) {
-          case 'WIDGET_OPENED':
-            setPage("home");
-            break;
           case 'UPDATE_CONFIG':
             if (data) {
               setConfig(prev => ({ ...prev, ...data }));
@@ -56,33 +48,121 @@ export default function Page() {
     }
   }, []);
 
-  const handleClose = () => {
-    if (isEmbedded) {
-      // EMBEDDED MODE - Send close message to parent window
-      window.parent.postMessage({ type: 'CLOSE_WIDGET' }, '*');
-    } else {
-      // DEVELOPMENT MODE - Local state management
-      setIsOpen(false);
+  // Function to update parent window's chat_bot element styling
+  const updateParentChatBotStyling = (open: boolean) => {
+    if (!isEmbedded) return;
+
+    try {
+      const parentDoc = window.parent.document;
+      const chatBotElement = parentDoc.getElementById('chat_bot');
+
+      if (chatBotElement) {
+        if (open) {
+          // Open state - show as chatbot widget
+          Object.assign(chatBotElement.style, {
+            width: '350px',
+            height: '500px',
+            borderRadius: '12px',
+            background: 'white',
+            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15)',
+            overflow: 'scroll',
+            cursor: 'default',
+            transition: 'all 0.3s ease'
+          });
+
+          // Mobile responsive adjustments
+          if (window.parent.innerWidth <= 768) {
+            Object.assign(chatBotElement.style, {
+              width: '320px',
+              height: '450px'
+            });
+          }
+          if (window.parent.innerWidth <= 480) {
+            Object.assign(chatBotElement.style, {
+              width: 'calc(100vw - 20px)',
+              height: '70vh',
+              left: '10px',
+              right: '10px'
+            });
+          }
+        } else {
+          // Closed state - show as small circle
+          Object.assign(chatBotElement.style, {
+            width: '60px',
+            height: '60px',
+            borderRadius: '50%',
+            background: `linear-gradient(135deg, ${config.primaryColor} 0%, ${config.primaryColor}dd 100%)`,
+            boxShadow: `0 4px 20px ${config.primaryColor}66`,
+            cursor: 'pointer',
+            overflow: 'visible',
+            transition: 'all 0.3s ease',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          });
+
+          // Mobile responsive adjustments
+          if (window.parent.innerWidth <= 480) {
+            Object.assign(chatBotElement.style, {
+              width: '50px',
+              height: '50px',
+              left: 'auto',
+              right: '15px'
+            });
+          }
+
+          // Add click event listener to open the chat
+          const handleClick = () => {
+            setIsOpen(true);
+            updateParentChatBotStyling(true);
+            chatBotElement.removeEventListener('click', handleClick);
+          };
+          chatBotElement.addEventListener('click', handleClick);
+        }
+      }
+    } catch (error) {
+      console.log('Cannot access parent document (CORS or same-origin policy)');
     }
+  };
+
+  // Update parent styling when isOpen changes
+  useEffect(() => {
+    if (isEmbedded) {
+      updateParentChatBotStyling(isOpen);
+    }
+  }, [isOpen, isEmbedded, config.primaryColor]);
+
+  const handleClose = () => {
+    setIsOpen(false);
   };
 
   const handleOpen = () => {
     setIsOpen(true);
   };
 
-  // EMBEDDED MODE - Always show chat interface, iframe-optimized layout
+  // EMBEDDED MODE - Show either circle or chat interface based on isOpen state
   if (isEmbedded) {
+    if (!isOpen) {
+      // CLOSED STATE - Show chat icon in the center of the circle
+      return (
+        <div className="w-full h-full fixed bottom-0 right-0 flex items-center justify-center" onClick={handleOpen}>
+          <MessageCircle className="w-6 h-6 text-white" />
+        </div>
+      );
+    }
+
+    // OPEN STATE - Show full chat interface
     return (
-      <div className="w-full h-screen bg-white flex flex-col overflow-hidden">
+      <div className="w-[350px] h-[500px] bg-dark-800 flex flex-col overflow-hidden">
         {/* Header */}
         <div
-          className="flex items-center justify-between p-4 border-b border-gray-200 flex-shrink-0 shadow-sm"
+          className="flex items-center justify-between p-4 border-b border-dark-600 flex-shrink-0 shadow-sm"
           style={{
             background: `linear-gradient(135deg, ${config.primaryColor} 0%, ${config.primaryColor}dd 100%)`,
           }}
         >
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
+            <div className="p-2 bg-dark-800/30 rounded-lg backdrop-blur-sm">
               <MessageCircle className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -93,7 +173,7 @@ export default function Page() {
           <div className="flex items-center space-x-2">
             <button
               onClick={handleClose}
-              className="p-2 hover:bg-white/20 rounded-lg text-white transition-all duration-200 hover:scale-105"
+              className="p-2 hover:bg-dark-800/30 rounded-lg text-white transition-all duration-200 hover:scale-105"
               title="Close"
             >
               <X className="w-4 h-4" />
@@ -116,7 +196,7 @@ export default function Page() {
 
   // DEVELOPMENT MODE - Regular full-page layout with floating button
   return (
-    <div className="relative w-full h-full">
+    <div className="absolute  bg-blue-500">
       {/* Floating Button */}
       {!isOpen && (
         <button
@@ -130,16 +210,16 @@ export default function Page() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-full h-full rounded-xl bg-slate-50 shadow-lg flex flex-col">
+        <div className="w-full h-full rounded-xl bg-dark-800 shadow-2xl flex flex-col border border-dark-600">
           {/* Header */}
           <div
-            className="flex items-center justify-between p-4 border-b border-gray-200 shadow-sm rounded-t-xl"
+            className="flex items-center justify-between p-4 border-b border-dark-600 shadow-sm rounded-t-xl"
             style={{
               background: `linear-gradient(135deg, ${config.primaryColor} 0%, ${config.primaryColor}dd 100%)`,
             }}
           >
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
+              <div className="p-2 bg-dark-800/30 rounded-lg backdrop-blur-sm">
                 <MessageCircle className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -149,7 +229,7 @@ export default function Page() {
             </div>
             <button
               onClick={handleClose}
-              className="p-2 hover:bg-white/20 rounded-lg text-white transition-all duration-200 hover:scale-105"
+              className="p-2 hover:bg-dark-800/30 rounded-lg text-white transition-all duration-200 hover:scale-105"
               title="Close"
             >
               <X className="w-4 h-4" />

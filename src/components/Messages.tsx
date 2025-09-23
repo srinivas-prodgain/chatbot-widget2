@@ -85,30 +85,30 @@ const Messages: React.FC = () => {
 
     if (showConversation) {
         return (
-            <div className="flex-1 flex flex-col h-full bg-gray-900 text-white">
+            <div className="flex-1 flex flex-col h-full bg-dark-800 text-white">
                 {/* Chat Header */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700/50 bg-gray-800/50">
+                <div className="flex items-center justify-between px-4 py-3 border-b border-dark-600/50 bg-dark-700/50">
                     <div className="flex items-center space-x-3">
                         <button
                             onClick={() => setShowConversation(false)}
-                            className="p-1 hover:bg-gray-700/50 rounded-lg transition-colors"
+                            className="p-1 hover:bg-dark-600/50 rounded-lg transition-colors"
                         >
                             <ArrowLeft className="w-5 h-5 text-gray-400" />
                         </button>
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-full overflow-hidden">
-                <Image 
-                  src="/fin-logo.svg" 
-                  alt="Fin AI" 
-                  width={32}
-                  height={32}
-                  className="w-full h-full"
-                />
-              </div>
-              <span className="text-white font-medium">Fin</span>
-            </div>
+                        <div className="flex items-center space-x-2">
+                            <div className="w-8 h-8 rounded-full overflow-hidden">
+                                <Image
+                                    src="/fin-logo.svg"
+                                    alt="Fin AI"
+                                    width={32}
+                                    height={32}
+                                    className="w-full h-full"
+                                />
+                            </div>
+                            <span className="text-white font-medium">Fin</span>
+                        </div>
                     </div>
-                    <button className="p-1 hover:bg-gray-700/50 rounded-lg transition-colors">
+                    <button className="p-1 hover:bg-dark-600/50 rounded-lg transition-colors">
                         <MoreHorizontal className="w-5 h-5 text-gray-400" />
                     </button>
                 </div>
@@ -121,24 +121,24 @@ const Messages: React.FC = () => {
                             className={`flex ${message.isBot ? "justify-start" : "justify-end"} animate-fadeIn`}
                         >
                             <div className={`flex items-start space-x-2 max-w-[85%] ${message.isBot ? "" : "flex-row-reverse space-x-reverse"}`}>
-                {/* Avatar */}
-                {message.isBot && (
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
-                    <Image 
-                      src="/fin-logo.svg" 
-                      alt="Fin AI" 
-                      width={32}
-                      height={32}
-                      className="w-full h-full"
-                    />
-                  </div>
-                )}
+                                {/* Avatar */}
+                                {message.isBot && (
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
+                                        <Image
+                                            src="/fin-logo.svg"
+                                            alt="Fin AI"
+                                            width={32}
+                                            height={32}
+                                            className="w-full h-full"
+                                        />
+                                    </div>
+                                )}
 
                                 {/* Message Bubble */}
                                 <div className="flex flex-col space-y-1">
                                     <div className={`px-4 py-3 rounded-2xl ${message.isBot
-                                        ? "bg-gray-800 text-white border border-gray-700/50"
-                                        : "bg-blue-600 text-white"
+                                        ? "bg-dark-700 text-white border border-dark-600/50"
+                                        : "bg-primary-500 text-white"
                                         } ${message.isBot ? "rounded-bl-sm" : "rounded-br-sm"}`}>
                                         <p className="text-sm leading-relaxed">{message.text}</p>
                                     </div>
@@ -157,16 +157,16 @@ const Messages: React.FC = () => {
                     {isTyping && (
                         <div className="flex justify-start animate-fadeIn">
                             <div className="flex items-start space-x-2 max-w-[85%]">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
-                  <Image 
-                    src="/fin-logo.svg" 
-                    alt="Fin AI" 
-                    width={32}
-                    height={32}
-                    className="w-full h-full"
-                  />
-                </div>
-                                <div className="bg-gray-800 border border-gray-700/50 rounded-2xl rounded-bl-sm px-4 py-3">
+                                <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
+                                    <Image
+                                        src="/fin-logo.svg"
+                                        alt="Fin AI"
+                                        width={32}
+                                        height={32}
+                                        className="w-full h-full"
+                                    />
+                                </div>
+                                <div className="bg-dark-700 border border-dark-600/50 rounded-2xl rounded-bl-sm px-4 py-3">
                                     <div className="flex space-x-1">
                                         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></div>
                                         <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></div>
@@ -183,14 +183,14 @@ const Messages: React.FC = () => {
                 {/* Quick Actions */}
                 <div className="px-4 py-2">
                     <div className="flex justify-center">
-                        <button className="bg-gray-800 border border-gray-700/50 rounded-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700/50 transition-colors">
+                        <button className="bg-dark-700 border border-dark-600/50 rounded-full px-4 py-2 text-sm text-gray-300 hover:bg-dark-600/50 hover:border-primary-500/30 transition-colors">
                             Ask a question
                         </button>
                     </div>
                 </div>
 
                 {/* Input Area */}
-                <div className="px-4 py-3 border-t border-gray-700/50 bg-gray-800/30">
+                <div className="px-4 py-3 border-t border-dark-600/50 bg-dark-700/30">
                     <div className="flex items-end space-x-3">
                         <div className="flex-1 relative">
                             <textarea
@@ -198,7 +198,7 @@ const Messages: React.FC = () => {
                                 onChange={(e) => setInputText(e.target.value)}
                                 onKeyPress={handleKeyPress}
                                 placeholder="Message..."
-                                className="w-full px-4 py-3 bg-gray-800 border border-gray-700/50 rounded-2xl resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-sm max-h-24 text-white placeholder-gray-400"
+                                className="w-full px-4 py-3 bg-dark-700 border border-dark-600/50 rounded-2xl resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 text-sm max-h-24 text-white placeholder-gray-400"
                                 rows={1}
                                 disabled={isTyping}
                             />
@@ -206,7 +206,7 @@ const Messages: React.FC = () => {
                         <button
                             onClick={handleSendMessage}
                             disabled={!inputText.trim() || isTyping}
-                            className="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105"
+                            className="flex-shrink-0 w-10 h-10 bg-primary-500 text-white rounded-full flex items-center justify-center hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105"
                         >
                             <Send className="w-4 h-4" />
                         </button>
@@ -218,9 +218,9 @@ const Messages: React.FC = () => {
 
     // Messages List View
     return (
-        <div className="flex-1 flex flex-col h-full bg-gray-900 text-white">
+        <div className="flex-1 flex flex-col h-full bg-dark-800 text-white">
             {/* Header */}
-            <div className="px-4 py-3 border-b border-gray-700/50 bg-gray-800/50">
+            <div className="px-4 py-3 border-b border-dark-600/50 bg-dark-700/50">
                 <h1 className="text-xl font-semibold text-white text-center">Messages</h1>
             </div>
 
@@ -229,20 +229,20 @@ const Messages: React.FC = () => {
                 <div className="p-4">
                     <button
                         onClick={startConversation}
-                        className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-all duration-200 text-left"
+                        className="w-full bg-dark-700/50 border border-dark-600/50 rounded-xl p-4 hover:bg-dark-700/70 hover:border-primary-500/30 transition-all duration-200 text-left"
                     >
                         <div className="flex items-start space-x-3">
-              <div className="flex-shrink-0">
-                <div className="w-10 h-10 rounded-full overflow-hidden">
-                  <Image 
-                    src="/fin-logo.svg" 
-                    alt="Fin AI" 
-                    width={40}
-                    height={40}
-                    className="w-full h-full"
-                  />
-                </div>
-              </div>
+                            <div className="flex-shrink-0">
+                                <div className="w-10 h-10 rounded-full overflow-hidden">
+                                    <Image
+                                        src="/fin-logo.svg"
+                                        alt="Fin AI"
+                                        width={40}
+                                        height={40}
+                                        className="w-full h-full"
+                                    />
+                                </div>
+                            </div>
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center justify-between">
                                     <p className="text-sm font-medium text-white truncate">

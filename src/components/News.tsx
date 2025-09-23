@@ -53,9 +53,9 @@ const News: React.FC = () => {
     ];
 
     return (
-        <div className="flex-1 flex flex-col h-full bg-gray-900 text-white overflow-y-auto">
+        <div className="flex-1 flex flex-col h-full bg-dark-800 text-white overflow-y-auto">
             {/* Header */}
-            <div className="px-4 py-3 border-b border-gray-700/50 bg-gray-800/50">
+            <div className="px-4 py-3 border-b border-dark-600/50 bg-dark-700/50">
                 <h1 className="text-xl font-semibold text-white text-center">News</h1>
             </div>
 
@@ -70,7 +70,7 @@ const News: React.FC = () => {
                         {teamMembers.map((member) => (
                             <div
                                 key={member.id}
-                                className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center border-2 border-gray-900 text-lg"
+                                className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center border-2 border-dark-800 text-lg"
                                 title={member.name}
                             >
                                 {member.avatar}
@@ -80,7 +80,7 @@ const News: React.FC = () => {
                 </div>
 
                 {/* Featured Article with Image Placeholder */}
-                <div className="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 rounded-2xl p-6 mb-6 relative overflow-hidden">
+                <div className="bg-gradient-to-br from-primary-600 via-primary-500 to-primary-400 rounded-2xl p-6 mb-6 relative overflow-hidden">
                     {/* Background Pattern */}
                     <div className="absolute inset-0 bg-black/20"></div>
                     <div className="absolute inset-0" style={{
@@ -90,26 +90,26 @@ const News: React.FC = () => {
 
                     {/* Content */}
                     <div className="relative z-10">
-            {/* Alps landscape image */}
-            <div className="bg-white/10 rounded-xl p-4 mb-4 backdrop-blur-sm">
-              <div className="h-32 bg-white/10 rounded-lg overflow-hidden relative">
-                <Image 
-                  src="/alps-landscape.svg" 
-                  alt="Photography in the Alps" 
-                  width={400}
-                  height={240}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-                <div className="absolute bottom-2 left-2 text-white">
-                  <p className="text-white text-sm font-medium">Photography in the Alps</p>
-                </div>
-              </div>
-            </div>
+                        {/* Alps landscape image */}
+                        <div className="bg-white/10 rounded-xl p-4 mb-4 backdrop-blur-sm">
+                            <div className="h-32 bg-white/10 rounded-lg overflow-hidden relative">
+                                <Image
+                                    src="/alps-landscape.svg"
+                                    alt="Photography in the Alps"
+                                    width={400}
+                                    height={240}
+                                    className="w-full h-full object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                                <div className="absolute bottom-2 left-2 text-white">
+                                    <p className="text-white text-sm font-medium">Photography in the Alps</p>
+                                </div>
+                            </div>
+                        </div>
 
                         <div className="flex items-center space-x-2 mb-2">
-                            <span className="bg-white/20 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">Fin</span>
-                            <span className="bg-white/20 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">AI Agent</span>
+                            <span className="bg-dark-800/30 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">Fin</span>
+                            <span className="bg-dark-800/30 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">AI Agent</span>
                         </div>
 
                         <h3 className="text-xl font-bold text-white mb-3">
@@ -126,7 +126,7 @@ const News: React.FC = () => {
                     {newsItems.map((item) => (
                         <div
                             key={item.id}
-                            className="bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-all duration-200 cursor-pointer group"
+                            className="bg-dark-700/50 border border-dark-600/50 rounded-xl p-4 hover:bg-dark-700/70 hover:border-primary-500/30 transition-all duration-200 cursor-pointer group"
                         >
                             <div className="flex items-start justify-between">
                                 <div className="flex-1">
@@ -137,7 +137,7 @@ const News: React.FC = () => {
                                         )}
                                     </div>
 
-                                    <h4 className="text-white font-semibold mb-2 group-hover:text-blue-400 transition-colors duration-200">
+                                    <h4 className="text-white font-semibold mb-2 group-hover:text-primary-400 transition-colors duration-200">
                                         {item.title}
                                     </h4>
 
@@ -156,20 +156,20 @@ const News: React.FC = () => {
                 </div>
 
                 {/* Additional Feature Placeholder */}
-                <div className="mt-6 bg-gray-800/30 border border-gray-700/30 rounded-2xl p-6">
+                <div className="mt-6 bg-dark-700/30 border border-dark-600/30 rounded-2xl p-6 hover:border-primary-500/30 transition-all duration-200">
                     <div className="flex items-center justify-between mb-4">
                         <h3 className="text-lg font-semibold text-white">Developer Updates</h3>
                         <Users className="w-5 h-5 text-gray-400" />
                     </div>
 
                     {/* Code/Documentation Preview */}
-                    <div className="bg-gray-900/50 rounded-lg p-4 font-mono text-sm">
-                        <div className="text-green-400 mb-2"># Latest API Changes</div>
+                    <div className="bg-dark-800/50 rounded-lg p-4 font-mono text-sm border border-dark-600/30">
+                        <div className="text-primary-400 mb-2"># Latest API Changes</div>
                         <div className="text-gray-300">
-                            <span className="text-blue-400">POST</span> /api/v2/articles
+                            <span className="text-primary-400">POST</span> /api/v2/articles
                         </div>
                         <div className="text-gray-300">
-                            <span className="text-yellow-400">PUT</span> /api/v2/knowledge-base
+                            <span className="text-primary-500">PUT</span> /api/v2/knowledge-base
                         </div>
                         <div className="text-gray-500 mt-2">
                             + Enhanced internal article support
@@ -177,7 +177,7 @@ const News: React.FC = () => {
                     </div>
 
                     <div className="mt-4 flex items-center space-x-2">
-                        <span className="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full">Fin</span>
+                        <span className="bg-primary-500/20 text-primary-400 text-xs px-2 py-1 rounded-full">Fin</span>
                         <span className="text-gray-400 text-xs">+ 2 labels</span>
                     </div>
                 </div>

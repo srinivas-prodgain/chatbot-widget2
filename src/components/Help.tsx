@@ -72,13 +72,13 @@ const Help: React.FC = () => {
     if (selectedCollection) {
         const collection = helpCollections.find(c => c.id === selectedCollection);
         return (
-            <div className="flex-1 flex flex-col h-full bg-gray-900 text-white">
+            <div className="flex-1 flex flex-col h-full bg-dark-800 text-white">
                 {/* Header */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700/50 bg-gray-800/50">
+                <div className="flex items-center justify-between px-4 py-3 border-b border-dark-600/50 bg-dark-700/50">
                     <div className="flex items-center space-x-3">
                         <button
                             onClick={() => setSelectedCollection(null)}
-                            className="p-1 hover:bg-gray-700/50 rounded-lg transition-colors"
+                            className="p-1 hover:bg-dark-600/50 rounded-lg transition-colors"
                         >
                             <ArrowLeft className="w-5 h-5 text-gray-400" />
                         </button>
@@ -93,22 +93,22 @@ const Help: React.FC = () => {
 
                         {/* Sample Articles */}
                         <div className="space-y-3">
-                            <div className="bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-colors cursor-pointer">
+                            <div className="bg-dark-700/50 border border-dark-600/50 rounded-xl p-4 hover:bg-dark-700/70 hover:border-primary-500/30 transition-colors cursor-pointer">
                                 <h3 className="text-white font-medium mb-2">Getting started with {collection?.title}</h3>
                                 <p className="text-gray-400 text-sm">Learn the basics and set up your first configuration.</p>
                             </div>
 
-                            <div className="bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-colors cursor-pointer">
+                            <div className="bg-dark-700/50 border border-dark-600/50 rounded-xl p-4 hover:bg-dark-700/70 hover:border-primary-500/30 transition-colors cursor-pointer">
                                 <h3 className="text-white font-medium mb-2">Advanced features and customization</h3>
                                 <p className="text-gray-400 text-sm">Explore advanced options and customization capabilities.</p>
                             </div>
 
-                            <div className="bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-colors cursor-pointer">
+                            <div className="bg-dark-700/50 border border-dark-600/50 rounded-xl p-4 hover:bg-dark-700/70 hover:border-primary-500/30 transition-colors cursor-pointer">
                                 <h3 className="text-white font-medium mb-2">Troubleshooting common issues</h3>
                                 <p className="text-gray-400 text-sm">Solutions to frequently encountered problems.</p>
                             </div>
 
-                            <div className="bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-colors cursor-pointer">
+                            <div className="bg-dark-700/50 border border-dark-600/50 rounded-xl p-4 hover:bg-dark-700/70 hover:border-primary-500/30 transition-colors cursor-pointer">
                                 <h3 className="text-white font-medium mb-2">Best practices and tips</h3>
                                 <p className="text-gray-400 text-sm">Expert recommendations for optimal usage.</p>
                             </div>
@@ -120,9 +120,9 @@ const Help: React.FC = () => {
     }
 
     return (
-        <div className="flex-1 flex flex-col h-full bg-gray-900 text-white">
+        <div className="flex-1 flex flex-col h-full bg-dark-800 text-white">
             {/* Header */}
-            <div className="px-4 py-3 border-b border-gray-700/50 bg-gray-800/50">
+            <div className="px-4 py-3 border-b border-dark-600/50 bg-dark-700/50">
                 <h1 className="text-xl font-semibold text-white text-center">Help</h1>
             </div>
 
@@ -135,7 +135,7 @@ const Help: React.FC = () => {
                         placeholder="Search for help"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700/50 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                        className="w-full pl-10 pr-4 py-3 bg-dark-700 border border-dark-600/50 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"
                     />
                 </div>
             </div>
@@ -154,7 +154,7 @@ const Help: React.FC = () => {
                         <button
                             key={collection.id}
                             onClick={() => setSelectedCollection(collection.id)}
-                            className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl p-4 hover:bg-gray-800/70 transition-all duration-200 text-left group"
+                            className="w-full bg-dark-700/50 border border-dark-600/50 rounded-xl p-4 hover:bg-dark-700/70 hover:border-primary-500/30 transition-all duration-200 text-left group"
                         >
                             <div className="flex items-center justify-between">
                                 <div className="flex-1">

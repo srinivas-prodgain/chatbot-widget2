@@ -8,7 +8,7 @@ type NavbarProps = {
   primaryColor?: string;
 };
 
-const Navbar: React.FC<NavbarProps> = ({ active, onChange, primaryColor = "#2563eb" }) => {
+const Navbar: React.FC<NavbarProps> = ({ active, onChange, primaryColor = "#f59e0b" }) => {
   const tabs = [
     { id: "home", label: "Home", icon: Home },
     { id: "messages", label: "Chat", icon: MessageSquare },
@@ -17,7 +17,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, onChange, primaryColor = "#2563
   ];
 
   return (
-    <div className="flex justify-around border-t bg-white/90 backdrop-blur-sm shadow-sm">
+    <div className="flex justify-around border-t border-dark-600 bg-dark-700/90 backdrop-blur-sm shadow-sm">
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const isActive = active === tab.id;
@@ -26,7 +26,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, onChange, primaryColor = "#2563
           <button
             key={tab.id}
             onClick={() => onChange(tab.id)}
-            className={`flex-1 py-3 px-2 flex flex-col items-center space-y-1 transition-all duration-200 relative group ${isActive ? "text-blue-600" : "text-gray-500 hover:text-gray-700"
+            className={`flex-1 py-3 px-2 flex flex-col items-center space-y-1 transition-all duration-200 relative group ${isActive ? "text-primary-500" : "text-gray-400 hover:text-gray-300"
               }`}
           >
             {/* Active indicator */}
@@ -39,23 +39,26 @@ const Navbar: React.FC<NavbarProps> = ({ active, onChange, primaryColor = "#2563
 
             {/* Icon */}
             <div className={`p-1 rounded-lg transition-all duration-200 ${isActive
-              ? "bg-blue-50 scale-110"
-              : "group-hover:bg-gray-50 group-hover:scale-105"
+              ? "bg-primary-500/20 scale-110"
+              : "group-hover:bg-dark-600/50 group-hover:scale-105"
               }`}>
               <Icon
-                className={`w-5 h-5 transition-colors duration-200 ${isActive ? "text-blue-600" : "text-gray-500 group-hover:text-gray-700"
+                className={`w-5 h-5 transition-colors duration-200 ${isActive ? "text-primary-500" : "text-gray-400 group-hover:text-gray-300"
                   }`}
+                style={isActive ? { color: primaryColor } : {}}
               />
             </div>
 
             {/* Label */}
-            <span className={`text-xs font-medium transition-all duration-200 ${isActive ? "text-blue-600 font-semibold" : "text-gray-500 group-hover:text-gray-700"
-              }`}>
+            <span className={`text-xs font-medium transition-all duration-200 ${isActive ? "font-semibold" : "text-gray-400 group-hover:text-gray-300"
+              }`}
+              style={isActive ? { color: primaryColor } : {}}
+            >
               {tab.label}
             </span>
 
             {/* Ripple effect */}
-            <div className="absolute inset-0 rounded-lg bg-gray-100 opacity-0 group-active:opacity-30 transition-opacity duration-150" />
+            <div className="absolute inset-0 rounded-lg bg-dark-600/50 opacity-0 group-active:opacity-30 transition-opacity duration-150" />
           </button>
         );
       })}
